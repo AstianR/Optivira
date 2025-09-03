@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Reviews | Optivira</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .star-rating {
+            color: gold;
+        }
+        
+        .review-card {
+            transition: all 0.3s ease;
+        }
+        
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-link.active {
+            color: #4299e1;
+            border-bottom: 2px solid #4299e1;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white shadow-md z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center">
+                <span class="text-2xl font-bold">
+                <span class="text-blue-500">Opti</span><span class="text-gray-800">vira</span>
+                </span>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-gray-700 hover:text-blue-500 transition">Home</a>
+                    <a href="reviews.html" class="nav-link active text-blue-500 transition">Reviews</a>
+                    <a href="schedule.html" class="nav-link text-gray-700 hover:text-blue-500 transition">Schedule</a>
+                    <a href="workshops.html" class="nav-link text-gray-700 hover:text-blue-500 transition">Workshops</a>
+                    <a href="exhibition.html" class="nav-link text-gray-700 hover:text-blue-500 transition">Exhibition</a>
+                    <a href="speakers.html" class="nav-link text-gray-700 hover:text-blue-500 transition">Speakers</a>
+                    <a href="registration.html" class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600">
+                    Register Now
+                </a>
+                </div>
+                <button id="mobile-menu-button" class="md:hidden text-gray-700">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden fixed inset-0 z-40 bg-white flex flex-col items-center justify-center space-y-8">
+        <a href="index.html" class="text-2xl text-gray-700 hover:text-blue-500 transition">Home</a>
+        <a href="index.html#about" class="text-2xl text-gray-700 hover:text-blue-500 transition">About</a>
+        <a href="index.html#services" class="text-2xl text-gray-700 hover:text-blue-500 transition">Services</a>
+        <a href="index.html#gallery" class="text-2xl text-gray-700 hover:text-blue-500 transition">Gallery</a>
+        <a href="reviews.html" class="text-2xl text-blue-500 transition">Reviews</a>
+        <a href="booking.html" class="text-2xl text-gray-700 hover:text-blue-500 transition">Book Now</a>
+        <a href="index.html#contact" class="text-2xl text-gray-700 hover:text-blue-500 transition">Contact</a>
+        <button id="close-menu" class="absolute top-6 right-6 text-gray-700">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Reviews Main Content -->
+    <section class="py-32">
+        <div class="container mx-auto px-6">
+            <h1 class="text-3xl md:text-4xl font-bold text-center mb-4">Client Reviews</h1>
+            <p class="text-xl text-gray-600 text-center mb-12 max-w-3xl mx-auto">
+                See what our clients say about our photography services
+            </p>
+
+            <!-- Filter and Sort Controls -->
+            <div class="flex flex-col md:flex-row gap-4 mb-8 p-6 bg-white rounded-lg shadow-md">
+                <div class="flex-1">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Filter by Service</label>
+                    <select data-filter="service" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                        <option value="all">All Services</option>
+                        <option value="Portrait Photography">Portrait Photography</option>
+                        <option value="Wedding Photography">Wedding Photography</option>
+                        <option value="Video Production">Video Production</option>
+                    </select>
+                </div>
+
+                <div class="flex-1">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Filter by Rating</label>
+                    <select data-filter="rating" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                        <option value="all">All Ratings</option>
+                        <option value="5">5 Stars</option>
+                        <option value="4">4+ Stars</option>
+                        <option value="3">3+ Stars</option>
+                    </select>
+                </div>
+
+                <div class="flex-1">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Sort by</label>
+                    <select data-sort="sort" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="highest">Highest Rated</option>
+                        <option value="lowest">Lowest Rated</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Reviews List -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12" id="reviews-container">
+                <!-- Reviews will be loaded here -->
+            </div>
+
+            <!-- Review Statistics -->
+            <div id="review-stats" class="mb-12"></div>
+
+            <!-- Leave Review Form -->
+            <div class="max-w-2xl mx-auto bg-white p-8 rounded-lg shadow-md">
+                <h2 class="text-2xl font-bold mb-6">Leave Your Review</h2>
+                <form id="review-form" class="space-y-6">
+                    <div>
+                        <label for="review-name" class="block text-sm font-medium text-gray-700 mb-1">Your Name</label>
+                        <input type="text" id="review-name" name="name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+
+                    <div>
+                        <label for="review-service" class="block text-sm font-medium text-gray-700 mb-1">Service Received</label>
+                        <select id="review-service" name="service" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                            <option value="">Select a service</option>
+                            <option value="Portrait">Portrait Photography</option>
+                            <option value="Wedding">Wedding Photography</option>
+                            <option value="Landscape">Video Production</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Your Rating</label>
+                        <div class="flex space-x-2">
+                            <span class="text-2xl cursor-pointer" data-rating="1">☆</span>
+                            <span class="text-2xl cursor-pointer" data-rating="2">☆</span>
+                            <span class="text-2xl cursor-pointer" data-rating="3">☆</span>
+                            <span class="text-2xl cursor-pointer" data-rating="4">☆</span>
+                            <span class="text-2xl cursor-pointer" data-rating="5">☆</span>
+                        </div>
+                        <input type="hidden" id="review-rating" name="rating" value="0">
+                    </div>
+
+                    <div>
+                        <label for="review-text" class="block text-sm font-medium text-gray-700 mb-1">Your Review</label>
+                        <textarea id="review-text" name="review" rows="4" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-4 rounded-lg transition duration-300">
+                        Submit Review
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Review Management System
+        class ReviewSystem {
+            constructor() {
+                this.reviews = this.loadReviews();
+                this.currentFilters = {
+                    service: 'all',
+                    rating: 'all',
+                    sort: 'newest'
+                };
+                this.init();
+            }
+
+            init() {
+                this.renderReviews();
+                this.setupEventListeners();
+                this.renderStats();
+            }
+
+            loadReviews() {
+                const stored = localStorage.getItem('optivra_reviews');
+                if (stored) {
+                    return JSON.parse(stored);
+                }
+
+                // Default sample reviews
+                return [{
+                    id: this.generateId(),
+                    name: "Sarah Johnson",
+                    service: "Wedding Photography",
+                    rating: 5,
+                    date: "2023-06-15",
+                    timestamp: new Date('2023-06-15').getTime(),
+                    review: "Absolutely amazing work! They captured our wedding day perfectly. The photos are breathtaking and truly tell the story of our special day.",
+                    verified: true
+                }, {
+                    id: this.generateId(),
+                    name: "Michael Chen",
+                    service: "Portrait Photography",
+                    rating: 4,
+                    date: "2023-05-20",
+                    timestamp: new Date('2023-05-20').getTime(),
+                    review: "Great experience overall. The photographer was professional and made me feel comfortable. The final photos turned out wonderful.",
+                    verified: true
+                }, {
+                    id: this.generateId(),
+                    name: "Emma Rodriguez",
+                    service: "Video Production",
+                    rating: 5,
+                    date: "2023-04-10",
+                    timestamp: new Date('2023-04-10').getTime(),
+                    review: "The landscape photos they took for our resort are stunning! We've gotten so many compliments from our guests. Highly recommend!",
+                    verified: true
+                }];
+            }
+
+            saveReviews() {
+                localStorage.setItem('optivra_reviews', JSON.stringify(this.reviews));
+            }
+
+            generateId() {
+                return Date.now().toString(36) + Math.random().toString(36).substr(2);
+            }
+
+            getFilteredReviews() {
+                let filtered = [...this.reviews];
+
+                // Filter by service
+                if (this.currentFilters.service !== 'all') {
+                    filtered = filtered.filter(review => review.service === this.currentFilters.service);
+                }
+
+                // Filter by rating
+                if (this.currentFilters.rating !== 'all') {
+                    const minRating = parseInt(this.currentFilters.rating);
+                    filtered = filtered.filter(review => review.rating >= minRating);
+                }
+
+                // Sort reviews
+                switch (this.currentFilters.sort) {
+                    case 'newest':
+                        filtered.sort((a, b) => b.timestamp - a.timestamp);
+                        break;
+                    case 'oldest':
+                        filtered.sort((a, b) => a.timestamp - b.timestamp);
+                        break;
+                    case 'highest':
+                        filtered.sort((a, b) => b.rating - a.rating || b.timestamp - a.timestamp);
+                        break;
+                    case 'lowest':
+                        filtered.sort((a, b) => a.rating - b.rating || b.timestamp - a.timestamp);
+                        break;
+                }
+
+                return filtered;
+            }
+
+            renderReviews() {
+                const container = document.getElementById('reviews-container');
+                const filteredReviews = this.getFilteredReviews();
+
+                if (filteredReviews.length === 0) {
+                    container.innerHTML = `
+                        <div class="col-span-2 text-center py-12">
+                            <div class="text-6xl mb-4">📷</div>
+                            <h3 class="text-xl font-semibold text-gray-600 mb-2">No reviews found</h3>
+                            <p class="text-gray-500">Try adjusting your filters or be the first to leave a review!</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = '';
+
+                filteredReviews.forEach(review => {
+                    const stars = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+                    const avatarColor = this.generateAvatarColor(review.name);
+                    const initials = review.name.split(' ').map(n => n[0]).join('').toUpperCase();
+
+                    const reviewEl = document.createElement('div');
+                    reviewEl.className = 'review-card bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300';
+                    reviewEl.innerHTML = `
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold text-white" style="background-color: ${avatarColor}">
+                                ${initials}
+                            </div>
+                            <div class="ml-4 flex-1">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="font-bold text-gray-800">${review.name}</h3>
+                                    ${review.verified ? '<span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">✓ Verified</span>' : ''}
+                                </div>
+                                <p class="text-sm text-gray-500">${review.service} • ${this.formatDate(review.date)}</p>
+                            </div>
+                        </div>
+                        <div class="star-rating text-xl mb-4 text-yellow-400">
+                            ${stars}
+                            <span class="text-sm text-gray-500 ml-2">${review.rating}/5</span>
+                        </div>
+                        <p class="text-gray-700 leading-relaxed">${review.review}</p>
+<!-- Removed the Edit button -->
+                        ${review.edited ? '<p class="text-xs text-gray-400 mt-2">✓ Edited</p>' : ''}
+                    `;
+
+                    container.appendChild(reviewEl);
+                });
+            }
+
+            generateAvatarColor(name) {
+                const colors = [
+                    '#4299e1', '#48bb78', '#ed8936', '#e53e3e', '#9f7aea',
+                    '#f56565', '#38a169', '#d69e2e', '#3182ce', '#805ad5'
+                ];
+                const hash = name.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+                return colors[hash % colors.length];
+            }
+
+            formatDate(dateString) {
+                const date = new Date(dateString);
+                return date.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric'
+                });
+            }
+
+            renderStats() {
+                    const statsContainer = document.getElementById('review-stats');
+                    if (!statsContainer) return;
+
+                    const totalReviews = this.reviews.length;
+                    const averageRating = totalReviews > 0 ?
+                        (this.reviews.reduce((sum, review) => sum + review.rating, 0) / totalReviews).toFixed(1) :
+                        '0.0';
+
+                    const ratingCounts = {
+                        5: 0,
+                        4: 0,
+                        3: 0,
+                        2: 0,
+                        1: 0
+                    };
+                    this.reviews.forEach(review => ratingCounts[review.rating]++);
+
+                    statsContainer.innerHTML = `
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-bold mb-4">Review Statistics</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-blue-600">${totalReviews}</div>
+                                <div class="text-sm text-gray-600">Total Reviews</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-yellow-600">${averageRating}</div>
+                                <div class="text-sm text-gray-600">Average Rating</div>
+                            </div>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            ${[5,4,3,2,1].map(rating => `
+                                <div class="flex items-center">
+                                    <span class="w-8 text-sm text-gray-600">${rating}★</span>
+                                    <div class="flex-1 bg-gray-200 rounded-full h-2 mx-2">
+                                        <div class="bg-yellow-400 h-2 rounded-full" style="width: ${totalReviews ? (ratingCounts[rating] / totalReviews * 100) : 0}%"></div>
+                                    </div>
+                                    <span class="w-8 text-sm text-gray-600">${ratingCounts[rating]}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            setupEventListeners() {
+                // Rating stars interaction
+                document.querySelectorAll('[data-rating]').forEach(star => {
+                    star.addEventListener('click', (e) => {
+                        const rating = parseInt(e.target.getAttribute('data-rating'));
+                        document.getElementById('review-rating').value = rating;
+
+                        document.querySelectorAll('[data-rating]').forEach(s => {
+                            const starRating = parseInt(s.getAttribute('data-rating'));
+                            s.textContent = starRating <= rating ? '★' : '☆';
+                            s.classList.toggle('text-yellow-400', starRating <= rating);
+                            s.classList.toggle('text-gray-300', starRating > rating);
+                        });
+                    });
+                });
+
+                // Form submission
+                document.getElementById('review-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.handleSubmitReview();
+                });
+
+                // Filter and sort controls
+                const filterControls = document.querySelectorAll('[data-filter], [data-sort]');
+                filterControls.forEach(control => {
+                    control.addEventListener('change', (e) => {
+                        const type = e.target.getAttribute('data-filter') || e.target.getAttribute('data-sort');
+                        const value = e.target.value;
+                        this.currentFilters[type] = value;
+                        this.renderReviews();
+                    });
+                });
+            }
+
+            handleEditReview(reviewId) {
+                this.currentEditingId = reviewId; // Store the ID of the review being edited
+                const review = this.reviews.find(r => r.id === reviewId);
+                if (review) {
+                    document.getElementById('review-name').value = review.name;
+                    document.getElementById('review-service').value = review.service;
+                    document.getElementById('review-rating').value = review.rating;
+                    document.getElementById('review-text').value = review.review;
+                }
+            }
+
+            handleSubmitReview() {
+                if (this.currentEditingId) {
+                    // Update existing review
+                    const reviewIndex = this.reviews.findIndex(r => r.id === this.currentEditingId);
+                    if (reviewIndex > -1) {
+                        this.reviews[reviewIndex].name = document.getElementById('review-name').value.trim();
+                        this.reviews[reviewIndex].service = document.getElementById('review-service').value;
+                        this.reviews[reviewIndex].rating = parseInt(document.getElementById('review-rating').value);
+                        this.reviews[reviewIndex].review = document.getElementById('review-text').value.trim();
+                        this.reviews[reviewIndex].edited = true; // Mark as edited
+                    }
+                    this.currentEditingId = null; // Reset editing ID
+                } else {
+                    const name = document.getElementById('review-name').value.trim();
+                    const service = document.getElementById('review-service').value;
+                    const rating = document.getElementById('review-rating').value;
+                    const reviewText = document.getElementById('review-text').value.trim();
+
+                    if (!name || !reviewText) {
+                        this.showNotification('Please fill in all required fields', 'error');
+                        return;
+                    }
+
+                    if (rating === "0") {
+                        this.showNotification('Please select a rating', 'error');
+                        return;
+                    }
+
+                    const newReview = {
+                        id: this.generateId(),
+                        name,
+                        service: service || "Not specified",
+                        rating: parseInt(rating),
+                        date: new Date().toISOString().split('T')[0],
+                        timestamp: Date.now(),
+                        review: reviewText,
+                        verified: false,
+                        edited: false
+                    };
+
+                    this.reviews.unshift(newReview);
+                }
+                
+                this.saveReviews();
+                this.renderReviews();
+                this.renderStats();
+
+                // Reset form
+                document.getElementById('review-form').reset();
+                document.querySelectorAll('[data-rating]').forEach(s => {
+                    s.textContent = '☆';
+                    s.classList.remove('text-yellow-400');
+                    s.classList.add('text-gray-300');
+                });
+                document.getElementById('review-rating').value = 0;
+
+                this.showNotification('Thank you for your review! It will be visible after moderation.', 'success');
+            }
+
+            showNotification(message, type = 'info') {
+                // Remove existing notification
+                const existing = document.querySelector('.notification');
+                if (existing) existing.remove();
+
+                const notification = document.createElement('div');
+                notification.className = `notification fixed top-4 right-4 px-6 py-3 rounded-lg shadow-lg z-50 ${
+                    type === 'success' ? 'bg-green-500 text-white' :
+                    type === 'error' ? 'bg-red-500 text-white' :
+                    'bg-blue-500 text-white'
+                }`;
+                notification.textContent = message;
+
+                document.body.appendChild(notification);
+
+                setTimeout(() => {
+                    notification.remove();
+                }, 3000);
+            }
+        }
+
+        // Initialize the review system
+        document.addEventListener('DOMContentLoaded', () => {
+            window.reviewSystem = new ReviewSystem();
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule - Optivra Photography Expo 2024</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+         :root {
+            --primary: #2d3748;
+            --secondary: #e2e8f0;
+            --accent: #4299e1;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7fafc;
+            scroll-behavior: smooth;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .nav-link.active {
+            color: #4299e1;
+            border-bottom: 2px solid #4299e1;
+        }
+        
+        .schedule-day {
+            border-left: 4px solid #4299e1;
+        }
+        
+        .time-slot {
+            transition: all 0.3s ease;
+        }
+        
+        .time-slot:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .current-time {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+    </style>
+</head>
+
+<body class="overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white shadow-md z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-gray-800">
+                <span class="text-blue-500">Opti</span>vira
+            </a>
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="nav-link text-gray-700 hover:text-blue-500 transition">Home</a>
+                <a href="schedule.html" class="nav-link active text-blue-500 transition">Schedule</a>
+                <a href="workshops.html" class="nav-link text-gray-700 hover:text-blue-500 transition">Workshops</a>
+                <a href="exhibition.html" class="nav-link text-gray-700 hover:text-blue-500 transition">Exhibition</a>
+                <a href="speakers.html" class="nav-link text-gray-700 hover:text-blue-500 transition">Speakers</a>
+                <a href="registration.html" class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600">
+                    Register Now
+                </a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-gray-700">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden fixed inset-0 z-40 bg-white flex flex-col items-center justify-center space-y-8">
+        <a href="index.html" class="text-2xl text-gray-700 hover:text-blue-500 transition">Home</a>
+        <a href="schedule.html" class="text-2xl text-blue-500 transition">Schedule</a>
+        <a href="workshops.html" class="text-2xl text-gray-700 hover:text-blue-500 transition">Workshops</a>
+        <a href="exhibition.html" class="text-2xl text-gray-700 hover:text-blue-500 transition">Exhibition</a>
+        <a href="speakers.html" class="text-2xl text-gray-700 hover:text-blue-500 transition">Speakers</a>
+        <a href="registration.html" class="text-2xl text-white bg-blue-500 px-6 py-2 rounded-md hover:bg-blue-600 transition">
+            Register Now
+        </a>
+        <button id="close-menu" class="absolute top-6 right-6 text-gray-700">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen pt-24 flex items-center justify-center bg-gradient-to-b from-gray-900 to-gray-800">
+        <div class="container mx-auto px-6 text-center text-white">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 fade-in">Event Schedule</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto fade-in">
+                Plan your experience at the Optivra Photography Expo 2025 with our comprehensive schedule
+            </p>
+            <a href="#schedule" class="inline-block bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-full transition duration-300 transform hover:scale-105 fade-in">
+                View Full Schedule
+            </a>
+        </div>
+    </section>
+
+    <!-- Schedule Navigation -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-center space-x-4">
+                <button onclick="showDay('day1')" class="px-6 py-3 bg-blue-500 text-white rounded-lg font-semibold transition hover:bg-blue-600">
+                    Day 1 - September 5
+                </button>
+                <button onclick="showDay('day2')" class="px-6 py-3 bg-gray-200 text-gray-700 rounded-lg font-semibold transition hover:bg-gray-300">
+                    Day 2 - September 6
+                </button>
+                <button onclick="showDay('day3')" class="px-6 py-3 bg-gray-200 text-gray-700 rounded-lg font-semibold transition hover:bg-gray-300">
+                    Day 3 - September 7
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Content -->
+    <section id="schedule" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <!-- Day 1 Schedule -->
+            <div id="day1" class="schedule-day-content">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Day 1 - September 5, 2025</h2>
+
+                <div class="max-w-4xl mx-auto space-y-6">
+                    <!-- Morning Session -->
+                    <div class="time-slot bg-white p-6 rounded-lg shadow-md">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">9:00 AM - 10:30 AM</span>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">Main Hall</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Opening Ceremony & Keynote Address</h3>
+                        <p class="text-gray-600 mb-3">
+                            Welcome address by Expo Director and keynote speech by renowned photographer Sebastian & Liane on "The Future of Photography"
+                        </p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-user mr-2"></i>
+                            <span>Chiko Sebastian C. Uson & Liane Enzia G. Ancanan, Expo Director</span>
+                        </div>
+                    </div>
+
+                    <div class="time-slot bg-white p-6 rounded-lg shadow-md">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">11:00 AM - 12:30 PM</span>
+                            <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm font-semibold">Workshop Room A</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Portrait Photography Masterclass</h3>
+                        <p class="text-gray-600 mb-3">
+                            Hands-on workshop covering advanced portrait techniques and lighting setups
+                        </p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-user mr-2"></i>
+                            <span>Qendrich Johannes Cabanos, Portrait Specialist</span>
+                        </div>
+                    </div>
+
+                    <!-- Afternoon Session -->
+                    <div class="time-slot bg-white p-6 rounded-lg shadow-md">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">1:30 PM - 3:00 PM</span>
+                            <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-semibold">Exhibition Hall</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Exhibition Grand Opening</h3>
+                        <p class="text-gray-600 mb-3">
+                            Official opening of the photography exhibition featuring works from over 50 professional photographers
+                        </p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-users mr-2"></i>
+                            <span>All Exhibitors</span>
+                        </div>
+                    </div>
+
+                    <div class="time-slot bg-white p-6 rounded-lg shadow-md">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">3:30 PM - 5:00 PM</span>
+                            <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-semibold">Workshop Room B</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Landscape Photography Techniques</h3>
+                        <p class="text-gray-600 mb-3">
+                            Learn composition, lighting, and post-processing techniques for stunning landscape photography
+                        </p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-user mr-2"></i>
+                            <span>Justin Aldred C. Yumul    , Landscape Photographer</span>
+                        </div>
+                    </div>
+
+                    <!-- Evening Session -->
+                    <div class="time-slot bg-white p-6 rounded-lg shadow-md">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">6:00 PM - 8:00 PM</span>
+                            <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm font-semibold">Networking Lounge</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Welcome Reception & Networking</h3>
+                        <p class="text-gray-600 mb-3">
+                            Mix and mingle with fellow photographers, exhibitors, and industry professionals
+                        </p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-glass-cheers mr-2"></i>
+                            <span>Open to All Attendees</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 2 Schedule -->
+            <div id="day2" class="schedule-day-content hidden">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Day 2 - March 16, 2024</h2>
+
+                <div class="max-w-4xl mx-auto space-y-6">
+                    <!-- Morning Session -->
+                    <div class="time-slot bg-white p-6 rounded-lg shadow-md">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">9:00 AM - 10:30 AM</span>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">Main Hall</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Commercial Photography Workshop</h3>
+                        <p class="text-gray-600 mb-3">
+                            Professional techniques for product and commercial photography with industry experts
+                        </p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-user mr-2"></i>
+                            <span>David Kim, Commercial Photographer</span>
+                        </div>
+                    </div>
+
+                    <div class="time-slot bg-white p-6 rounded-lg shadow-md">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">11:00 AM - 12:30 PM</span>
+                            <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm font-semibold">Workshop Room A</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Street Photography Masterclass</h3>
+                        <p class="text-gray-600 mb-3">
+                            Capture authentic moments in urban environments with professional guidance
+                        </p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-user mr-2"></i>
+                            <span>Alex Turner, Street Photographer</span>
+                        </div>
+                    </div>
+
+                    <!-- Afternoon Session -->
+                    <div class="time-slot bg-white p-6 rounded-lg shadow-md">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">1:30 PM - 3:00 PM</span>
+                            <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-semibold">Main Hall</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Panel Discussion: Photography in Digital Age</h3>
+                        <p class="text-gray-600 mb-3">
+                            Industry leaders discuss the impact of digital technology on modern photography
+                        </p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-users mr-2"></i>
+                            <span>Panel of Experts</span>
+                        </div>
+                    </div>
+
+                    <div class="time-slot bg-white p-6 rounded-lg shadow-md">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">3:30 PM - 5:00 PM</span>
+                            <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-semibold">Workshop Room B</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Photo Editing with Lightroom</h3>
+                        <p class="text-gray-600 mb-3">
+                            Hands-on workshop covering professional photo editing techniques in Adobe Lightroom
+                        </p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-user mr-2"></i>
+                            <span>Lisa Wang, Photo Editor</span>
+                        </div>
+                    </div>
+
+                    <!-- Evening Session -->
+                    <div class="time-slot bg-white p-6 rounded-lg shadow-md">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">7:00 PM - 9:00 PM</span>
+                            <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm font-semibold">Exhibition Hall</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Photography Awards Ceremony</h3>
+                        <p class="text-gray-600 mb-3">
+                            Celebrating excellence in photography with awards in various categories
+                        </p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-trophy mr-2"></i>
+                            <span>Awards Committee</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 3 Schedule -->
+            <div id="day3" class="schedule-day-content hidden">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Day 3 - March 17, 2024</h2>
+
+                <div class="max-w-4xl mx-auto space-y-6">
+                    <!-- Morning Session -->
+                    <div class="time-slot bg-white p-6 rounded-lg shadow-md">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">9:00 AM - 10:30 AM</span>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">Main Hall</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Event Photography Workshop</h3>
+                        <p class="text-gray-600 mb-3">
+                            Techniques for capturing dynamic events from weddings to corporate functions
+                        </p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-user mr-2"></i>
+                            <span>Maria Gonzalez, Event Photographer</span>
+                        </div>
+                    </div>
+
+                    <div class="time-slot bg-white p-6 rounded-lg shadow-md">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">11:00 AM - 12:30 PM</span>
+                            <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm font-semibold">Workshop Room A</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Drone Photography Techniques</h3>
+                        <p class="text-gray-600 mb-3">
+                            Learn aerial photography techniques and drone operation best practices
+                        </p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-user mr-2"></i>
+                            <span>James Wilson, Drone Specialist</span>
+                        </div>
+                    </div>
+
+                    <!-- Afternoon Session -->
+                    <div class="time-slot bg-white p-6 rounded-lg shadow-md">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">1:30 PM - 3:00 PM</span>
+                            <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-semibold">Main Hall</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Closing Keynote: Future of Visual Storytelling</h3>
+                        <p class="text-gray-600 mb-3">
+                            Inspiring talk on the evolution of photography and visual storytelling
+                        </p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-user mr-2"></i>
+                            <span>Robert Chen, Visual Artist</span>
+                        </div>
+                    </div>
+
+                    <div class="time-slot bg-white p-6 rounded-lg shadow-md">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">3:30 PM - 5:00 PM</span>
+                            <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-semibold">Exhibition Hall</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Final Exhibition Viewing</h3>
+                        <p class="text-gray-600 mb-3">
+                            Last chance to view the photography exhibition and meet the artists
+                        </p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-palette mr-2"></i>
+                            <span>All Exhibitors</span>
+                        </div>
+                    </div>
+
+                    <!-- Closing Session -->
+                    <div class="time-slot bg-white p-6 rounded-lg shadow-md">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">5:30 PM - 6:00 PM</span>
+                            <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm font-semibold">Main Hall</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Closing Ceremony</h3>
+                        <p class="text-gray-600 mb-3">
+                            Final remarks and thanks from the Expo organizers
+                        </p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-microphone mr-2"></i>
+                            <span>Expo Organizing Committee</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Additional Info -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Additional Information</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="bg-gray-50 p-8 rounded-lg">
+                    <h3 class="text-xl font-bold mb-4 text-blue-600">
+                        <i class="fas fa-map-marker-alt mr-2"></i>Venue Locations
+                    </h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li><strong>Main Hall:</strong> Ground Floor, Central Building</li>
+                        <li><strong>Workshop Room A:</strong> First Floor, East Wing</li>
+                        <li><strong>Workshop Room B:</strong> First Floor, West Wing</li>
+                        <li><strong>Exhibition Hall:</strong> Second Floor</li>
+                        <li><strong>Networking Lounge:</strong> Mezzanine Level</li>
+                    </ul>
+                </div>
+
+                <div class="bg-gray-50 p-8 rounded-lg">
+                    <h3 class="text-xl font-bold mb-4 text-blue-600">
+                        <i class="fas fa-info-circle mr-2"></i>Important Notes
+                    </h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li>Workshops have limited capacity - register early</li>
+                        <li>Bring your camera equipment for hands-on sessions</li>
+                        <li>WiFi available throughout the venue</li>
+                        <li>Food and beverages available at concession stands</li>
+                        <li>Schedule subject to change - check updates regularly</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-20 bg-blue-600 text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Plan Your Expo Experience</h2>
+            <p class="text-xl mb-8 max-w-3xl mx-auto">
+                Register now to secure your spot in workshops and get full access to all events and exhibitions
+            </p>
+            <a href="registration.html" class="inline-block bg-white text-blue-600 hover:bg-gray-100 font-bold py-3 px-6 rounded-full transition duration-300 transform hover:scale-105">
+                Register Today
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4"><span class="text-blue-400">Optivra</span> Expo 2024</h3>
+                    <p class="text-gray-400">
+                        The premier photography exhibition and workshop event of the year. Join us March 15-17, 2024.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="schedule.html" class="text-gray-400 hover:text-white transition">Schedule</a></li>
+                        <li>
+                            <a href="workshops.html" class="text-gray-400

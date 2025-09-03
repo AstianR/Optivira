@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshops - Optivra Photography Expo 2024</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+         :root {
+            --primary: #2d3748;
+            --secondary: #e2e8f0;
+            --accent: #4299e1;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7fafc;
+            scroll-behavior: smooth;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .nav-link.active {
+            color: #4299e1;
+            border-bottom: 2px solid #4299e1;
+        }
+        
+        .workshop-card {
+            transition: all 0.3s ease;
+        }
+        
+        .workshop-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body class="overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white shadow-md z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-gray-800">
+                <span class="text-blue-500">Optivra</span> Expo 2024
+            </a>
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="nav-link text-gray-700 hover:text-blue-500 transition">Home</a>
+                <a href="schedule.html" class="nav-link text-gray-700 hover:text-blue-500 transition">Schedule</a>
+                <a href="workshops.html" class="nav-link active text-blue-500 transition">Workshops</a>
+                <a href="exhibition.html" class="nav-link text-gray-700 hover:text-blue-500 transition">Exhibition</a>
+                <a href="speakers.html" class="nav-link text-gray-700 hover:text-blue-500 transition">Speakers</a>
+                <a href="registration.html" class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600">
+                    Register Now
+                </a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-gray-700">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden fixed inset-0 z-40 bg-white flex flex-col items-center justify-center space-y-8">
+        <a href="index.html" class="text-2xl text-gray-700 hover:text-blue-500 transition">Home</a>
+        <a href="schedule.html" class="text-2xl text-gray-700 hover:text-blue-500 transition">Schedule</a>
+        <a href="workshops.html" class="text-2xl text-blue-500 transition">Workshops</a>
+        <a href="exhibition.html" class="text-2xl text-gray-700 hover:text-blue-500 transition">Exhibition</a>
+        <a href="speakers.html" class="text-2xl text-gray-700 hover:text-blue-500 transition">Speakers</a>
+        <a href="registration.html" class="text-2xl text-white bg-blue-500 px-6 py-2 rounded-md hover:bg-blue-600 transition">
+            Register Now
+        </a>
+        <button id="close-menu" class="absolute top-6 right-6 text-gray-700">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen pt-24 flex items-center justify-center bg-gradient-to-b from-gray-900 to-gray-800">
+        <div class="container mx-auto px-6 text-center text-white">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 fade-in">Photography Workshops</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto fade-in">
+                Learn from industry experts in hands-on workshops covering various photography techniques and styles
+            </p>
+            <a href="#workshops" class="inline-block bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-full transition duration-300 transform hover:scale-105 fade-in">
+                Explore Workshops
+            </a>
+        </div>
+    </section>
+
+    <!-- Workshops Section -->
+    <section id="workshops" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Featured Workshops</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Workshop 1 -->
+                <div class="workshop-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Portrait Photography" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-blue-100 text-blue-800 text-sm font-semibold px-3 py-1 rounded-full">Portrait</span>
+                            <span class="text-gray-600 text-sm">3 hours</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Landscape Portfolio</h3>
+                        <p class="text-gray-600 mb-4">
+                            Explore breathtaking landscapes captured by our talented photographers.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-blue-600 font-bold">$89</span>
+                            <a href="registration.html?workshop=portrait" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md text-sm transition">
+                                Register
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Workshop 2 -->
+                <div class="workshop-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Landscape Photography" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-green-100 text-green-800 text-sm font-semibold px-3 py-1 rounded-full">Landscape</span>
+                            <span class="text-gray-600 text-sm">4 hours</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Landscape Photography Masterclass</h3>
+                        <p class="text-gray-600 mb-4">
+                            Discover the secrets of capturing stunning landscapes, from composition to post-processing techniques.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-blue-600 font-bold">$99</span>
+                            <a href="registration.html?workshop=landscape" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md text-sm transition">
+                                Register
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Workshop 3 -->
+                <div class="workshop-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Commercial Photography" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-purple-100 text-purple-800 text-sm font-semibold px-3 py-1 rounded-full">Commercial</span>
+                            <span class="text-gray-600 text-sm">5 hours</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Commercial Photography Workshop</h3>
+                        <p class="text-gray-600 mb-4">
+                            Learn professional product photography, lighting techniques, and commercial workflow from industry experts.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-blue-600 font-bold">$129</span>
+                            <a href="registration.html?workshop=commercial" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md text-sm transition">
+                                Register
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Workshop 4 -->
+                <div class="workshop-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Event Photography" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-red-100 text-red-800 text-sm font-semibold px-3 py-1 rounded-full">Event</span>
+                            <span class="text-gray-600 text-sm">3.5 hours</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Event Photography Techniques</h3>
+                        <p class="text-gray-600 mb-4">
+                            Master the art of capturing dynamic event photos, from weddings to corporate events and concerts.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-blue-600 font-bold">$79</span>
+                            <a href="registration.html?workshop=event" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md text-sm transition">
+                                Register
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Workshop 5 -->
+                <div class="workshop-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Street Photography" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-yellow-100 text-yellow-800 text-sm font-semibold px-3 py-1 rounded-full">Street</span>
+                            <span class="text-gray-600 text-sm">2.5 hours</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Street Photography Essentials</h3>
+                        <p class="text-gray-600 mb-4">
+                            Learn the art of capturing authentic moments in urban environments with professional street photographers.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-blue-600 font-bold">$69</span>
+                            <a href="registration.html?workshop=street" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md text-sm transition">
+                                Register
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Workshop 6 -->
+                <div class="workshop-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Post-Processing" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-indigo-100 text-indigo-800 text-sm font-semibold px-3 py-1 rounded-full">Editing</span>
+                            <span class="text-gray-600 text-sm">4 hours</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Advanced Photo Editing Workshop</h3>
+                        <p class="text-gray-600 mb-4">
+                            Master professional photo editing techniques using Lightroom and Photoshop with industry experts.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-blue-600 font-bold">$119</span>
+                            <a href="registration.html?workshop=editing" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md text-sm transition">
+                                Register
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workshop Benefits -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Why Attend Our Workshops?</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center p-8 bg-white rounded-lg shadow-md">
+                    <div class="text-blue-500 text-4xl mb-4">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Expert Instructors</h3>
+                    <p class="text-gray-600">
+                        Learn from industry professionals with years of experience and numerous awards in photography.
+                    </p>
+                </div>
+
+                <div class="text-center p-8 bg-white rounded-lg shadow-md">
+                    <div class="text-blue-500 text-4xl mb-4">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Hands-On Learning</h3>
+                    <p class="text-gray-600">
+                        Get practical experience with professional equipment and receive personalized feedback.
+                    </p>
+                </div>
+
+                <div class="text-center p-8 bg-white rounded-lg shadow-md">
+                    <div class="text-blue-500 text-4xl mb-4">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Networking Opportunities</h3>
+                    <p class="text-gray-600">
+                        Connect with fellow photographers and industry professionals for future collaborations.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-20 bg-blue-600 text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Enhance Your Skills?</h2>
+            <p class="text-xl mb-8 max-w-3xl mx-auto">
+                Join our workshops and take your photography to the next level. Limited spots available for each session!
+            </p>
+            <a href="registration.html" class="inline-block bg-white text-blue-600 hover:bg-gray-100 font-bold py-3 px-6 rounded-full transition duration-300 transform hover:scale-105">
+                Register for Workshops
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4"><span class="text-blue-400">Optivra</span> Expo 2024</h3>
+                    <p class="text-gray-400">
+                        The premier photography exhibition and workshop event of the year. Join us March 15-17, 2024.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="schedule.html" class="text-gray-400 hover:text-white transition">Schedule</a></li>
+                        <li><a href="workshops.html" class="text-gray-400 hover:text-white transition">Workshops</a></li>
+                        <li><a href="exhibition.html" class="text-gray-400 hover:text-white transition">Exhibition</a></li>
+                        <li><a href="speakers.html" class="text-gray-400 hover:text-white transition">Speakers</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Event Info</h4>
+                    <ul class="space-y-2">
+                        <li class="text-gray-400">March 15-17, 2024</li>
+                        <li class="text-gray-400">City Convention Center</li>
+                        <li class="text-gray-400">123 Main Street</li>
+                        <li><a href="registration.html" class="text-blue-400 hover:text-blue-300 transition">Register Now</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                    <div class="mt-4">
+                        <p class="text-gray-400">info@optivra-expo.com</p>
+                        <p class="text-gray-400">(555) 123-EXPO</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Optivra Photography Expo. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMenuButton = document.getElementById('close-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+        });
+
+        closeMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

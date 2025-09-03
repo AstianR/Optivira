@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration - Optivra Photography Expo 2024</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+         :root {
+            --primary: #2d3748;
+            --secondary: #e2e8f0;
+            --accent: #4299e1;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7fafc;
+            scroll-behavior: smooth;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .nav-link.active {
+            color: #4299e1;
+            border-bottom: 2px solid #4299e1;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #4299e1;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+        }
+    </style>
+</head>
+
+<body class="overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white shadow-md z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-gray-800">
+                <span class="text-blue-500">Optivra</span> Expo 2024
+            </a>
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="nav-link text-gray-700 hover:text-blue-500 transition">Home</a>
+                <a href="schedule.html" class="nav-link text-gray-700 hover:text-blue-500 transition">Schedule</a>
+                <a href="workshops.html" class="nav-link text-gray-700 hover:text-blue-500 transition">Workshops</a>
+                <a href="exhibition.html" class="nav-link text-gray-700 hover:text-blue-500 transition">Exhibition</a>
+                <a href="speakers.html" class="nav-link text-gray-700 hover:text-blue-500 transition">Speakers</a>
+                <a href="registration.html" class="nav-link active text-blue-500 transition">Register</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-gray-700">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden fixed inset-0 z-40 bg-white flex flex-col items-center justify-center space-y-8">
+        <a href="index.html" class="text-2xl text-gray-700 hover:text-blue-500 transition">Home</a>
+        <a href="schedule.html" class="text-2xl text-gray-700 hover:text-blue-500 transition">Schedule</a>
+        <a href="workshops.html" class="text-2xl text-gray-700 hover:text-blue-500 transition">Workshops</a>
+        <a href="exhibition.html" class="text-2xl text-gray-700 hover:text-blue-500 transition">Exhibition</a>
+        <a href="speakers.html" class="text-2xl text-gray-700 hover:text-blue-500 transition">Speakers</a>
+        <a href="registration.html" class="text-2xl text-blue-500 transition">Register</a>
+        <button id="close-menu" class="absolute top-6 right-6 text-gray-700">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 bg-gradient-to-b from-gray-900 to-gray-800 text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6 fade-in">Register Now</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto fade-in">
+                Secure your spot at the premier photography event of the year. Limited seats available!
+            </p>
+        </div>
+    </section>
+
+    <!-- Registration Form Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <h2 class="text-3xl font-bold text-center mb-8">Registration Form</h2>
+
+                    <form id="registration-form" class="space-y-6">
+                        <!-- Personal Information -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="firstName" class="block text-sm font-medium text-gray-700 mb-2">First Name *</label>
+                                <input type="text" id="firstName" name="firstName" required class="w-full px-4 py-3 border border-gray-300 rounded-md form-input focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label for="lastName" class="block text-sm font-medium text-gray-700 mb-2">Last Name *</label>
+                                <input type="text" id="lastName" name="lastName" required class="w-full px-4 py-3 border border-gray-300 rounded-md form-input focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                                <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-md form-input focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" class="w-full px-4 py-3 border border-gray-300 rounded-md form-input focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                        </div>
+
+                        <!-- Workshop Selection -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-4">Workshop Selection</label>
+                            <div class="space-y-3">
+                                <label class="flex items-center">
+                                    <input type="checkbox" name="workshops" value="portrait" class="form-checkbox h-5 w-5 text-blue-600">
+                                    <span class="ml-3 text-gray-700">Portrait Photography Masterclass - $89</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" name="workshops" value="landscape" class="form-checkbox h-5 w-5 text-blue-600">
+                                    <span class="ml-3 text-gray-700">Landscape Photography Techniques - $79</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" name="workshops" value="commercial" class="form-checkbox h-5 w-5 text-blue-600">
+                                    <span class="ml-3 text-gray-700">Commercial Product Photography - $99</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" name="workshops" value="street" class="form-checkbox h-5 w-5 text-blue-600">
+                                    <span class="ml-3 text-gray-700">Street Photography Essentials - $69</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Ticket Type -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-4">Ticket Type *</label>
+                            <div class="space-y-3">
+                                <label class="flex items-center">
+                                    <input type="radio" name="ticketType" value="standard" class="form-radio h-5 w-5 text-blue-600" required>
+                                    <span class="ml-3 text-gray-700">
+                                        <strong>Standard Pass</strong> - $49<br>
+                                        <span class="text-sm text-gray-500">Access to all exhibitions and keynote sessions</span>
+                                    </span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="ticketType" value="vip" class="form-radio h-5 w-5 text-blue-600">
+                                    <span class="ml-3 text-gray-700">
+                                        <strong>VIP Pass</strong> - $149<br>
+                                        <span class="text-sm text-gray-500">All standard benefits + priority seating, exclusive networking events, and goodie bag</span>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Payment Information -->
+                        <div class="border-t pt-6">
+                            <h3 class="text-xl font-bold mb-4">Payment Information</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="cardNumber" class="block text-sm font-medium text-gray-700 mb-2">Card Number *</label>
+                                    <input type="text" id="cardNumber" name="cardNumber" required class="w-full px-4 py-3 border border-gray-300 rounded-md form-input focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="1234 5678 9012 3456">
+                                </div>
+                                <div>
+                                    <label for="expiry" class="block text-sm font-medium text-gray-700 mb-2">Expiry Date *</label>
+                                    <input type="text" id="expiry" name="expiry" required class="w-full px-4 py-3 border border-gray-300 rounded-md form-input focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="MM/YY">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                                <div>
+                                    <label for="cvv" class="block text-sm font-medium text-gray-700 mb-2">CVV *</label>
+                                    <input type="text" id="cvv" name="cvv" required class="w-full px-4 py-3 border border-gray-300 rounded-md form-input focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="123">
+                                </div>
+                                <div>
+                                    <label for="cardName" class="block text-sm font-medium text-gray-700 mb-2">Name on Card *</label>
+                                    <input type="text" id="cardName" name="cardName" required class="w-full px-4 py-3 border border-gray-300 rounded-md form-input focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Terms and Submit -->
+                        <div class="border-t pt-6">
+                            <label class="flex items-center">
+                                <input type="checkbox" required class="form-checkbox h-5 w-5 text-blue-600">
+                                <span class="ml-3 text-sm text-gray-600">
+                                    I agree to the <a href="#" class="text-blue-600 hover:text-blue-800">Terms and Conditions</a> and 
+                                    <a href="#" class="text-blue-600 hover:text-blue-800">Privacy Policy</a> *
+                                </span>
+                            </label>
+
+                            <button type="submit" class="w-full bg-blue-600 text-white py-4 px-6 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition mt-6">
+                                Complete Registration
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2024 Optivra Photography Expo. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMenuButton = document.getElementById('close-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+        });
+
+        closeMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+        });
+
+        // Form submission
+        document.getElementById('registration-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your registration! You will receive a confirmation email shortly.');
+            this.reset();
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

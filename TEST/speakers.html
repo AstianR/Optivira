@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speakers - Optivra Photography Expo 2024</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+         :root {
+            --primary: #2d3748;
+            --secondary: #e2e8f0;
+            --accent: #4299e1;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7fafc;
+            scroll-behavior: smooth;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .nav-link.active {
+            color: #4299e1;
+            border-bottom: 2px solid #4299e1;
+        }
+        
+        .speaker-card {
+            transition: all 0.3s ease;
+        }
+        
+        .speaker-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .speaker-image {
+            transition: all 0.3s ease;
+        }
+        
+        .speaker-card:hover .speaker-image {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body class="overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white shadow-md z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-gray-800">
+                <span class="text-blue-500">Optivra</span> Expo 2025
+            </a>
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="nav-link text-gray-700 hover:text-blue-500 transition">Home</a>
+                <a href="schedule.html" class="nav-link text-gray-700 hover:text-blue-500 transition">Schedule</a>
+                <a href="workshops.html" class="nav-link text-gray-700 hover:text-blue-500 transition">Workshops</a>
+                <a href="exhibition.html" class="nav-link text-gray-700 hover:text-blue-500 transition">Exhibition</a>
+                <a href="speakers.html" class="nav-link active text-blue-500 transition">Speakers</a>
+                <a href="registration.html" class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600">
+                    Register Now
+                </a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-gray-700">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden fixed inset-0 z-40 bg-white flex flex-col items-center justify-center space-y-8">
+        <a href="index.html" class="text-2xl text-gray-700 hover:text-blue-500 transition">Home</a>
+        <a href="schedule.html" class="text-2xl text-gray-700 hover:text-blue-500 transition">Schedule</a>
+        <a href="workshops.html" class="text-2xl text-gray-700 hover:text-blue-500 transition">Workshops</a>
+        <a href="exhibition.html" class="text-2xl text-gray-700 hover:text-blue-500 transition">Exhibition</a>
+        <a href="speakers.html" class="text-2xl text-blue-500 transition">Speakers</a>
+        <a href="registration.html" class="text-2xl text-white bg-blue-500 px-6 py-2 rounded-md hover:bg-blue-600 transition">
+            Register Now
+        </a>
+        <button id="close-menu" class="absolute top-6 right-6 text-gray-700">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen pt-24 flex items-center justify-center bg-gradient-to-b from-gray-900 to-gray-800">
+        <div class="container mx-auto px-6 text-center text-white">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 fade-in">Featured Speakers</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto fade-in">
+                Learn from industry-leading photographers and visual artists at the Optivra Photography Expo 2024
+            </p>
+            <a href="#speakers" class="inline-block bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-full transition duration-300 transform hover:scale-105 fade-in">
+                Meet Our Speakers
+            </a>
+        </div>
+    </section>
+
+    <!-- Speakers Section -->
+    <section id="speakers" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Our Distinguished Speakers</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+                <!-- Speaker 1 -->
+                <div class="speaker-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="overflow-hidden">
+                        <img src="Qj.jpg" alt="Qendrich Johannes Cabanos" class="w-full h-64 object-cover speaker-image">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Qendrich Johannes Cabanos</h3>
+                        <p class="text-blue-600 font-semibold mb-3">Portrait & Wedding Photographer</p>
+                        <p class="text-gray-600 mb-4">
+                            Award-winning photographer with over 15 years of experience specializing in portrait and wedding photography. Featured in National Geographic and Vogue.
+                        </p>
+                        <div class="flex items-center space-x-4">
+                            <a href="#" class="text-gray-400 hover:text-blue-500 transition">
+                                <i class="fab fa-instagram text-xl"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-blue-500 transition">
+                                <i class="fab fa-twitter text-xl"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-blue-500 transition">
+                                <i class="fab fa-linkedin text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Speaker 2 -->
+                <div class="speaker-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="overflow-hidden">
+                        <img src="Justin.png" alt="Justin Aldred C. Yumul" class="w-full h-64 object-cover speaker-image">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Justin Aldred C. Yumul</h3>
+                        <p class="text-blue-600 font-semibold mb-3">Landscape & Nature Photographer</p>
+                        <p class="text-gray-600 mb-4">
+                            Renowned for capturing breathtaking landscapes from around the world. His work has been exhibited in galleries across Europe and North America.
+                        </p>
+                        <div class="flex items-center space-x-4">
+                            <a href="#" class="text-gray-400 hover:text-blue-500 transition">
+                                <i class="fab fa-instagram text-xl"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-blue-500 transition">
+                                <i class="fab fa-twitter text-xl"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-blue-500 transition">
+                                <i class="fab fa-linkedin text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Speaker 3 -->
+                <div class="speaker-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="overflow-hidden">
+                        <img src="Liane.png" alt="Liane Enzia G. Ancanan" class="w-full h-64 object-cover speaker-image">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Liane Enzia G. Ancanan</h3>
+                        <p class="text-blue-600 font-semibold mb-3">Commercial & Product Photographer</p>
+                        <p class="text-gray-600 mb-4">
+                            Leading commercial photographer working with major brands like Apple, Nike, and Coca-Cola. Expert in product photography and advertising campaigns.
+                        </p>
+                        <div class="flex items-center space-x-4">
+                            <a href="#" class="text-gray-400 hover:text-blue-500 transition">
+                                <i class="fab fa-instagram text-xl"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-blue-500 transition">
+                                <i class="fab fa-twitter text-xl"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-blue-500 transition">
+                                <i class="fab fa-linkedin text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Speaker 4 -->
+                <div class="speaker-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="overflow-hidden">
+                        <img src="Uson.png" alt="Chiko Sebastian C. Uson" class="w-full h-64 object-cover speaker-image">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Chiko Sebastian C. Uson</h3>
+                        <p class="text-blue-600 font-semibold mb-3">Street & Documentary Photographer</p>
+                        <p class="text-gray-600 mb-4">
+                            Acclaimed documentary photographer focusing on urban life and social issues. His work has been featured in The New York Times and TIME Magazine.
+                        </p>
+                        <div class="flex items-center space-x-4">
+                            <a href="#" class="text-gray-400 hover:text-blue-500 transition">
+                                <i class="fab fa-instagram text-xl"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-blue-500 transition">
+                                <i class="fab fa-twitter text-xl"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-blue-500 transition">
+                                <i class="fab fa-linkedin text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Speaker Highlights -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">What to Expect from Our Speakers</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center p-8 bg-white rounded-lg shadow-md">
+                    <div class="text-blue-500 text-4xl mb-4">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Innovative Techniques</h3>
+                    <p class="text-gray-600">
+                        Learn cutting-edge photography techniques and creative approaches from industry leaders.
+                    </p>
+                </div>
+
+                <div class="text-center p-8 bg-white rounded-lg shadow-md">
+                    <div class="text-blue-500 text-4xl mb-4">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Hands-On Guidance</h3>
+                    <p class="text-gray-600">
+                        Get practical advice and personalized feedback during interactive sessions and Q&A.
+                    </p>
+                </div>
+
+                <div class="text-center p-8 bg-white rounded-lg shadow-md">
+                    <div class="text-blue-500 text-4xl mb-4">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Networking Opportunities</h3>
+                    <p class="text-gray-600">
+                        Connect with speakers and fellow photographers for collaborations and mentorship.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-20 bg-blue-600 text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Don't Miss These Inspiring Talks</h2>
+            <p class="text-xl mb-8 max-w-3xl mx-auto">
+                Register now to secure your spot and learn from the best in the photography industry
+            </p>
+            <a href="registration.html" class="inline-block bg-white text-blue-600 hover:bg-gray-100 font-bold py-3 px-6 rounded-full transition duration-300 transform hover:scale-105">
+                Register Today
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4"><span class="text-blue-400">Optivra</span> Expo 2024</h3>
+                    <p class="text-gray-400">
+                        The premier photography exhibition and workshop event of the year. Join us March 15-17, 2024.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="schedule.html" class="text-gray-400 hover:text-white transition">Schedule</a></li>
+                        <li><a href="workshops.html" class="text-gray-400 hover:text-white transition">Workshops</a></li>
+                        <li><a href="exhibition.html" class="text-gray-400 hover:text-white transition">Exhibition</a></li>
+                        <li><a href="speakers.html" class="text-gray-400 hover:text-white transition">Speakers</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Event Info</h4>
+                    <ul class="space-y-2">
+                        <li class="text-gray-400">March 15-17, 2024</li>
+                        <li class="text-gray-400">City Convention Center</li>
+                        <li class="text-gray-400">123 Main Street</li>
+                        <li><a href="registration.html" class="text-blue-400 hover:text-blue-300 transition">Register Now</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                    <div class="mt-4">
+                        <p class="text-gray-400">info@optivra-expo.com</p>
+                        <p class="text-gray-400">(555) 123-EXPO</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Optivra Photography Expo. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMenuButton = document.getElementById('close-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+        });
+
+        closeMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
